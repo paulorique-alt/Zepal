@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenPaloma — Tecnología, Naturaleza, Bienestar e Inteligencia Artificial</title>
+  <meta name="description" content="ZenPaloma: un espacio donde la tecnología, la naturaleza y la inteligencia artificial se encuentran. Exploramos nuevas formas de conectar innovación, conocimiento y bienestar.">
+  <meta name="theme-color" content="#070c0b">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ZenPaloma — Innovación, Naturaleza y Bienestar">
+  <meta property="og:description" content="Un espacio donde la tecnología, la naturaleza y la inteligencia artificial se encuentran.">
+  <meta property="og:type" content="website">
+
+  <!-- Evita parpadeo de tema (FOUC) antes de cargar los estilos -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('zenpaloma_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Tipografías modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hojas de estilo modulares -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ======================================================================
+       CABECERA Y BARRA DE NAVEGACIÓN SUPERIOR
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <!-- 1. Logotipo y nombre ZenPaloma -->
+      <a href="#inicio" class="brand-logo" aria-label="ZenPaloma — Ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Círculo zen abierto (Ensō) -->
+          <path d="M39.5 17.5A17 17 0 1 0 36.2 35.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Silueta minimalista de paloma + hoja natural -->
+          <path d="M16 29C20 29 24.5 26 27.5 21.5C29.2 19 32.5 18 35.5 18.8C32.5 20.4 31 22.8 30.2 25.5C29.1 29.2 25.5 32.5 20.5 33C17.8 33.3 15.2 32.2 13.5 30.5C14.3 29.6 15.1 29 16 29Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Ala en curva orgánica -->
+          <path d="M24 24.5C21.5 20.5 17.5 17.8 13.5 17.5C15.5 20.8 18.2 23.2 21.5 24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Nodos digitales / IA conectados -->
+          <circle cx="38" cy="13" r="2.2" fill="currentColor"/>
+          <circle cx="42" cy="21" r="1.6" fill="currentColor" fill-opacity="0.75"/>
+          <path d="M35.5 18.8L38 13M38 13L42 21" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
+        </svg>
+        <span class="brand-name">Zen<span>Paloma</span></span>
+      </a>
+
+      <!-- Navegación principal -->
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <!-- 2. Audio -->
+          <li>
+            <a href="#audio" class="nav-link" data-config-key="URL_AUDIO" data-service-label="Audio">
+              <span>Audio</span>
+            </a>
+          </li>
+          <!-- 3. Vídeo -->
+          <li>
+            <a href="#video" class="nav-link" data-config-key="URL_VIDEO" data-service-label="Vídeo">
+              <span>Vídeo</span>
+            </a>
+          </li>
+          <!-- 4. Chat (Acceso público independiente) -->
+          <li>
+            <a href="#chat" class="nav-link" data-config-key="URL_KANBOARD_PUBLICO" data-service-label="Chat">
+              <span>Chat</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- 5. Acceso privado -->
+        <button type="button" class="btn-private" id="open-private-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Acceso privado</span>
+        </button>
+      </nav>
+
+      <!-- 6. Selector de modo oscuro/claro + botón menú móvil -->
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar modo de color" title="Cambiar modo de color">
+          <!-- Sol (visible en modo oscuro para pasar a claro) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Luna (visible en modo claro para pasar a oscuro) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         SECCIÓN 1: PORTADA PRINCIPAL
+         ==================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-media">
+        <img src="assets/images/hero-zenpaloma.jpg" alt="Paloma blanca volando sobre un bosque brumoso con sutiles filamentos luminosos de tecnología y naturaleza" width="1376" height="768" fetchpriority="high" decoding="sync">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-tech-grid" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Naturaleza · Consciencia · Inteligencia Artificial</span>
+          </div>
+
+          <h1 class="hero-title">
+            Zen<span class="accent">Paloma</span>
+          </h1>
+
+          <p class="hero-quote">
+            «ZenPaloma: un espacio donde la tecnología, la naturaleza y la inteligencia artificial se encuentran. Exploramos nuevas formas de conectar innovación, conocimiento y bienestar».
+          </p>
+
+          <div class="hero-actions">
+            <a href="#zen-retiros" class="btn-primary">
+              <span>Descubrir ZenPaloma</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+            <a href="#ia-tecnologia" class="btn-ghost-hero">
+              <span>Explorar IA &amp; Tecnología</span>
+            </a>
+          </div>
+
+          <div class="hero-pillars" aria-label="Los cuatro mundos de ZenPaloma">
+            <a href="#zen-retiros" class="pillar-chip">
+              <small>01 · EQUILIBRIO</small>
+              <span>Zen y Retiros</span>
+            </a>
+            <a href="#palomas" class="pillar-chip">
+              <small>02 · FAUNA</small>
+              <span>Palomas y Naturaleza</span>
+            </a>
+            <a href="#moscas" class="pillar-chip">
+              <small>03 · BIODIVERSIDAD</small>
+              <span>Universo de las Moscas</span>
+            </a>
+            <a href="#ia-tecnologia" class="pillar-chip">
+              <small>04 · FUTURO</small>
+              <span>IA y Tecnología</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 2: ZEN Y RETIROS ESPIRITUALES (APARTADO PRINCIPAL)
+         ==================================================================== -->
+    <section class="section section-zen" id="zen-retiros">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">01 · Espiritualidad y Bienestar</span>
+          <h2 class="section-title">Zen, silencio y retiros en la naturaleza</h2>
+          <p class="section-lead">
+            Creemos que el verdadero avance tecnológico solo tiene sentido cuando camina junto a la calma interior. ZenPaloma nace como un punto de encuentro para detener el ruido cotidiano, respirar con profundidad y redescubrir el equilibrio entre mente, entorno natural y propósito.
+          </p>
+        </div>
+
+        <div class="zen-layout">
+          <div class="zen-image-frame reveal">
+            <img src="assets/images/retiro-zen.jpg" alt="Pabellón de meditación de madera y piedra frente a un lago brumoso de montaña al amanecer" width="1376" height="768" loading="lazy" decoding="async">
+            <span class="image-caption-tag">Calma · Presencia · Desconexión consciente</span>
+          </div>
+
+          <div class="reveal">
+            <p class="section-lead" style="margin-bottom: 1.5rem;">
+              Nuestras propuestas de bienestar y retiros espirituales giran en torno a la contemplación, la meditación guiada y el contacto sereno con bosques, agua y montañas. Un espacio diseñado para cultivar la claridad mental y el desarrollo personal sin prisas.
+            </p>
+
+            <div class="zen-cards">
+              <article class="zen-card">
+                <div class="zen-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path>
+                  </svg>
+                </div>
+                <h3>Desconexión digital</h3>
+                <p>Pausas conscientes para alejarse de la hiperconectividad y recuperar el ritmo natural de la atención.</p>
+              </article>
+
+              <article class="zen-card">
+                <div class="zen-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c4-4 6-8 6-12a6 6 0 1 0-12 0c0 4 2 8 6 12z"></path>
+                  </svg>
+                </div>
+                <h3>Meditación y quietud</h3>
+                <p>Prácticas de respiración, silencio y observación plena inspiradas en la serenidad de los entornos zen.</p>
+              </article>
+
+              <article class="zen-card">
+                <div class="zen-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 20h18L12 4 3 20z"></path>
+                  </svg>
+                </div>
+                <h3>Naturaleza viva</h3>
+                <p>Bosques, agua en calma y horizontes abiertos como escenario esencial para la relajación profunda.</p>
+              </article>
+
+              <article class="zen-card">
+                <div class="zen-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6L7.1 18.2l.9-5.5-4-3.9 5.5-.8z"></path>
+                  </svg>
+                </div>
+                <h3>Desarrollo personal</h3>
+                <p>Experiencias pensadas para fomentar la curiosidad, la introspección y una relación más armónica con uno mismo.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 3: PALOMAS Y NATURALEZA
+         ==================================================================== -->
+    <section class="section section-doves" id="palomas">
+      <div class="container">
+        <div class="split-editorial">
+          <div class="dove-visual reveal">
+            <div class="dove-image-wrap">
+              <img src="assets/images/palomas-naturaleza.jpg" alt="Dos palomas posadas con serenidad sobre una rama cubierta de musgo en un claro del bosque" width="1200" height="896" loading="lazy" decoding="async">
+            </div>
+            <div class="dove-fact-float">
+              <strong>Símbolo e inspiración</strong>
+              <p>Las palomas unen elegancia, memoria espacial y adaptación: un puente vivo entre el cielo, la naturaleza y nuestra identidad.</p>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">02 · Mundo Animal</span>
+            <h2 class="section-title">Palomas y naturaleza: inteligencia en vuelo</h2>
+            <p class="section-lead">
+              Más allá de la mirada cotidiana, la paloma es una de las aves más fascinantes del mundo natural. Su capacidad de orientación, su vida social y su vínculo histórico con la comunicación humana inspiran directamente el espíritu de ZenPaloma.
+            </p>
+
+            <div class="curiosity-list">
+              <div class="curiosity-item">
+                <span class="curiosity-num">01</span>
+                <div>
+                  <h3>Brújula biológica de precisión</h3>
+                  <p>Pueden orientarse a cientos de kilómetros combinando magnetorrecepción, posición solar y reconocimiento visual del paisaje.</p>
+                </div>
+              </div>
+
+              <div class="curiosity-item">
+                <span class="curiosity-num">02</span>
+                <div>
+                  <h3>Vínculos y cooperación</h3>
+                  <p>Son aves altamente sociales que construyen lazos duraderos, cuidan en pareja a sus crías y leen señales sutiles de su entorno.</p>
+                </div>
+              </div>
+
+              <div class="curiosity-item">
+                <span class="curiosity-num">03</span>
+                <div>
+                  <h3>Mensajeras entre mundos</h3>
+                  <p>Durante siglos conectaron comunidades distantes antes de la era digital; hoy simbolizan la unión entre mensajería natural y tecnología.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 4: EL UNIVERSO DE LAS MOSCAS
+         ==================================================================== -->
+    <section class="section section-flies" id="moscas">
+      <div class="container">
+        <div class="flies-header reveal">
+          <div>
+            <span class="eyebrow">03 · Ciencia y Biodiversidad</span>
+            <h2 class="section-title">El universo de las moscas</h2>
+          </div>
+          <p class="section-lead">
+            Donde muchos pasan de largo, la ciencia descubre obras maestras de la evolución: óptica avanzada, vuelo acrobático y un papel insustituible en los ecosistemas.
+          </p>
+        </div>
+
+        <div class="flies-showcase">
+          <article class="flies-hero-card reveal">
+            <img src="assets/images/universo-moscas.jpg" alt="Fotografía macro artística de un sírfido iridiscente posado sobre un helecho con gotas de rocío" width="1264" height="848" loading="lazy" decoding="async">
+            <div class="flies-hero-caption">
+              <h3>Ingeniería biológica a escala milimétrica</h3>
+              <p>Los dípteros (como los sírfidos polinizadores) revelan reflejos metálicos, alas translúcidas y una precisión sensorial que hoy inspira la robótica y la visión artificial.</p>
+            </div>
+          </article>
+
+          <div class="flies-data-stack reveal">
+            <article class="bio-card">
+              <div class="bio-metric">Visión · Ojos compuestos</div>
+              <h3>Percepción en cámara rápida</h3>
+              <p>Sus ojos compuestos procesan estímulos visuales a velocidades extraordinarias, permitiéndoles reaccionar en milisegundos ante cualquier cambio en la luz o el movimiento.</p>
+            </article>
+
+            <article class="bio-card">
+              <div class="bio-metric">Aerodinámica · Halterios</div>
+              <h3>Giroscopios naturales de vuelo</h3>
+              <p>Poseen un segundo par de alas modificadas llamadas halterios que actúan como giroscopios biológicos, otorgándoles una agilidad aérea inigualable.</p>
+            </article>
+
+            <article class="bio-card">
+              <div class="bio-metric">Ecología · Equilibrio vital</div>
+              <h3>Polinizadoras y recicladoras</h3>
+              <p>Lejos de los clichés, miles de especies de moscas polinizan flores de montaña y reciclan materia orgánica, sosteniendo la fertilidad de los bosques.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 5: INTELIGENCIA ARTIFICIAL Y TECNOLOGÍA
+         ==================================================================== -->
+    <section class="section section-ai" id="ia-tecnologia">
+      <div class="container">
+        <div class="ai-grid">
+          <div class="reveal">
+            <span class="eyebrow">04 · Innovación y Futuro</span>
+            <h2 class="section-title">Inteligencia artificial al servicio del conocimiento</h2>
+            <p class="section-lead">
+              Entendemos la tecnología como una extensión armónica de la creatividad humana. Integramos herramientas de inteligencia artificial, automatización inteligente y flujos digitales modernos para liberar tiempo y potenciar ideas.
+            </p>
+
+            <div class="ai-modules">
+              <article class="ai-module">
+                <div class="ai-module-tag">IA · SISTEMAS</div>
+                <h3>Automatización serena</h3>
+                <p>Procesos digitales que simplifican tareas repetitivas para devolver foco a lo verdaderamente importante.</p>
+              </article>
+
+              <article class="ai-module">
+                <div class="ai-module-tag">DATOS · VISIÓN</div>
+                <h3>Herramientas de IA</h3>
+                <p>Modelos avanzados aplicados a la organización del conocimiento, la creación multimedia y el análisis.</p>
+              </article>
+
+              <article class="ai-module">
+                <div class="ai-module-tag">NUBE · SERVICIOS</div>
+                <h3>Infraestructura abierta</h3>
+                <p>Ecosistema preparado para conectar plataformas de audio, vídeo y gestión visual en un mismo hogar digital.</p>
+              </article>
+
+              <article class="ai-module">
+                <div class="ai-module-tag">BIOINSPIRACIÓN</div>
+                <h3>Tecnología orgánica</h3>
+                <p>Algoritmos y diseño inspirados en la eficiencia de la naturaleza: desde el vuelo hasta las redes vivas.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="ai-visual reveal">
+            <img src="assets/images/ia-tecnologia.jpg" alt="Esfera geométrica neuronal luminosa flotando en armonía sobre agua oscura y piedras zen" width="1376" height="768" loading="lazy" decoding="async">
+            <span class="image-caption-tag">Innovación · Automatización · Futuro consciente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       PIE DE PÁGINA (FOOTER)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand-logo" aria-label="ZenPaloma">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M39.5 17.5A17 17 0 1 0 36.2 35.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M16 29C20 29 24.5 26 27.5 21.5C29.2 19 32.5 18 35.5 18.8C32.5 20.4 31 22.8 30.2 25.5C29.1 29.2 25.5 32.5 20.5 33C17.8 33.3 15.2 32.2 13.5 30.5C14.3 29.6 15.1 29 16 29Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="38" cy="13" r="2.2" fill="currentColor"/>
+            </svg>
+            <span class="brand-name">Zen<span>Paloma</span></span>
+          </a>
+          <p>
+            Un espacio donde la tecnología, la naturaleza, el bienestar y la inteligencia artificial dialogan en equilibrio.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul class="footer-list">
+            <li class="footer-placeholder">Correo electrónico: pendiente</li>
+            <li class="footer-placeholder">Ubicación: pendiente</li>
+            <li class="footer-placeholder">Atención: pendiente</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Redes sociales</h4>
+          <ul class="footer-list">
+            <li class="footer-placeholder">Canal social 1 · Próximamente</li>
+            <li class="footer-placeholder">Canal social 2 · Próximamente</li>
+            <li class="footer-placeholder">Comunidad · Próximamente</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-list">
+            <li class="footer-placeholder">Política de privacidad · Pendiente</li>
+            <li class="footer-placeholder">Aviso legal · Pendiente</li>
+            <li class="footer-placeholder">Política de cookies · Pendiente</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ZenPaloma. Todos los derechos reservados.</span>
+        <span>Diseño modular HTML5 &amp; CSS3 · Modo oscuro y claro</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL DE ACCESO PRIVADO
+       ====================================================================== -->
+  <div class="modal-backdrop" id="private-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="private-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="close-private-modal" aria-label="Cerrar ventana">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h2 id="private-modal-title">Acceso privado ZenPaloma</h2>
+        <p id="private-modal-subtitle">Introduce la contraseña para mostrar los accesos internos.</p>
+      </div>
+
+      <!-- Formulario de acceso -->
+      <form id="private-auth-form" novalidate>
+        <div class="input-group">
+          <label for="private-password" class="input-label">Contraseña</label>
+          <div class="password-wrap">
+            <input type="password" id="private-password" class="password-input" placeholder="Introduce la contraseña" autocomplete="current-password" required>
+            <button type="button" class="toggle-visibility-btn" id="toggle-password-visibility" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-error" id="private-auth-error" role="alert">
+          La contraseña introducida no es correcta. Inténtalo de nuevo.
+        </div>
+
+        <button type="submit" class="btn-submit-modal">Acceder</button>
+      </form>
+
+      <!-- Zona privada desbloqueada -->
+      <div class="private-zone" id="private-zone">
+        <button type="button" class="private-service-btn" data-config-key="URL_PORTAINER_PRIVADO" data-service-label="PORTAINER">
+          <div class="private-service-info">
+            <strong>PORTAINER</strong>
+            <span>Gestión privada de contenedores y servicios</span>
+          </div>
+        </button>
+
+        <button type="button" class="private-service-btn" data-config-key="URL_KANBOARD_PRIVADO" data-service-label="KANBOARD (Privado)">
+          <div class="private-service-info">
+            <strong>KANBOARD</strong>
+            <span>Tablero privado de proyectos y tareas</span>
+          </div>
+        </button>
+
+        <button type="button" class="btn-lock-private" id="lock-private-zone">Bloquear acceso</button>
+      </div>
+
+      <p class="security-notice">
+        <strong>Aviso de seguridad:</strong> Esta web funciona únicamente con HTML, CSS y JavaScript en el navegador (sin servidor backend). Este acceso es una <strong>simulación visual</strong> y no constituye una protección real para exponer servicios privados en Internet.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast informativo para enlaces pendientes -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts modulares -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
